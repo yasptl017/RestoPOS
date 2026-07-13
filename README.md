@@ -1,0 +1,175 @@
+# 🍽️ RestoPOS - Restaurant POS System
+
+A complete point-of-sale system for restaurants with a professional login system featuring both traditional username/password authentication and quick numeric PIN login for touchscreen devices.
+
+## ✨ Key Features
+
+- ✅ **Full Login**: Username + Password with "Remember Me"
+- ✅ **Quick PIN Login**: 4-6 digit numeric PIN for touchscreen
+- ✅ **Professional Dashboard**: Admin panel with statistics & quick actions
+- ✅ **Secure**: CSRF protection, password hashing, middleware auth
+- ✅ **Responsive**: Works on desktop, tablet, and mobile
+- ✅ **Touchscreen Optimized**: Large touch targets, auto-keyboard, auto-submit
+
+## 🚀 Quick Start
+
+```bash
+# Navigate to project
+cd F:\Laravel\NEWPOS\RePOS
+
+# Start server
+php artisan serve --port 8000
+
+# Or use Windows batch script
+start_pos.bat
+```
+
+Visit: **http://localhost:8000/login**
+
+## 👤 Demo Accounts
+
+| Username | Password | PIN  |
+|----------|----------|------|
+| admin    | password | 1234 |
+| manager  | password | 5678 |
+| cashier  | password | 9999 |
+
+## 📋 Documentation
+
+- **[LOGIN_SETUP.md](LOGIN_SETUP.md)** - Complete setup guide
+- **[QUICK_REFERENCE.md](QUICK_REFERENCE.md)** - Quick commands & credentials
+- **[IMPLEMENTATION_SUMMARY.md](IMPLEMENTATION_SUMMARY.md)** - Technical details
+- **[SETUP_GUIDE.html](SETUP_GUIDE.html)** - Interactive guide (open in browser)
+
+## 🛣️ Available Routes
+
+| Route | Purpose |
+|-------|---------|
+| `/login` | Username + password login |
+| `/pin-login` | Quick numeric PIN login |
+| `/dashboard` | Main dashboard (protected) |
+| `/logout` | Logout user |
+
+## 📁 Project Structure
+
+```
+app/Http/Controllers/AuthController.php     ← Login logic
+app/Models/User.php                         ← User model
+resources/views/auth/login.blade.php       ← Login form
+resources/views/auth/pin-login.blade.php   ← PIN form
+resources/views/dashboard.blade.php        ← Dashboard
+routes/web.php                              ← Routes
+database/migrations/...                     ← Database schema
+database/seeders/UserSeeder.php            ← Demo users
+```
+
+## 🔐 Authentication Flow
+
+1. **First Visit** → Full login (username + password)
+2. **Username Stored** → Session maintains username
+3. **Return Visit** → Quick PIN login (pre-filled username)
+4. **Auto-Submit** → PIN submits automatically on 6 digits
+5. **Dashboard** → Redirected to main dashboard
+
+## 🎨 Features
+
+### Login Page
+- Username & password fields
+- Remember me checkbox
+- Demo credentials hint
+- Modern gradient design
+
+### PIN Login Page
+- 6 large PIN digit boxes
+- Pre-filled username
+- Auto-keyboard activation
+- Auto-submit on 6 digits
+
+### Dashboard
+- Statistics cards
+- Sidebar navigation
+- Quick action buttons
+- User menu & logout
+- Professional layout
+
+## ✅ Security Features
+
+- Password hashing (Laravel Hash::make())
+- CSRF tokens on all forms
+- Auth middleware protection
+- Session management
+- SQL injection prevention
+- XSS protection
+
+## 📱 Touchscreen Optimized
+
+- 44px+ touch targets
+- Full-screen PIN display
+- Numeric keyboard auto-activation
+- Portrait & landscape support
+- High contrast colors
+
+## 📊 Database
+
+New columns added to users table:
+- `username` (VARCHAR, unique)
+- `numeric_pin` (VARCHAR, 4-6 digits)
+
+Migrations & seeding: ✅ Complete
+
+## 🐛 Troubleshooting
+
+```bash
+# Migrations not run?
+php artisan migrate --force
+
+# Demo users not created?
+php artisan db:seed --class=UserSeeder
+
+# Reset everything?
+php artisan migrate:refresh --seed
+```
+
+## 🔧 Customization
+
+### Add New User
+```bash
+php artisan tinker
+
+App\Models\User::create([
+    'name' => 'John Doe',
+    'username' => 'johndoe',
+    'email' => 'john@example.com',
+    'password' => Hash::make('password'),
+    'numeric_pin' => '2222',
+]);
+```
+
+### Change PIN
+```bash
+php artisan tinker
+
+$user = App\Models\User::where('username', 'admin')->first();
+$user->update(['numeric_pin' => '5555']);
+```
+
+## 📞 Support
+
+- Documentation: See [LOGIN_SETUP.md](LOGIN_SETUP.md)
+- Laravel Docs: https://laravel.com/docs
+- Issues: Check server logs in `storage/logs/`
+
+---
+
+**Version**: 1.0  
+**Status**: ✅ Production Ready  
+**Framework**: Laravel 13  
+**Created**: April 4, 2026
+
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
